@@ -139,7 +139,7 @@
     <div class="profile">
       <img src="icon-512.png" alt="amirxht's GitHub avatar — a Minecraft skin">
       <div>
-        <div class="pname">amirxht <span>@rconpilot · 3 followers</span></div>
+        <div class="pname">amirxht <span>@rconpilot · <span id="followerCount">2</span> <span id="followerWord">followers</span></span></div>
         <p class="pbio">Minecraft developer &amp; AI tooling builder — Paper plugins, custom model frameworks, and MCP servers that let AI agents create and run Minecraft content.</p>
       </div>
     </div>
@@ -285,10 +285,10 @@
     <h2><span class="hl">By the numbers</span></h2>
     <p class="secsub">Small numbers, real software — everything below shipped and verified.</p>
     <div class="stats">
-      <div class="stat"><div class="num">15</div><div class="lab">Public repositories</div></div>
-      <div class="stat"><div class="num">15</div><div class="lab">Stars earned</div></div>
+      <div class="stat"><div class="num" id="repoCount">15</div><div class="lab">Public repositories</div></div>
+      <div class="stat"><div class="num" id="starCount">15</div><div class="lab">Stars earned</div></div>
       <div class="stat"><div class="num">5</div><div class="lab">Languages in the toolbox</div></div>
-      <div class="stat"><div class="num">3</div><div class="lab">Followers</div></div>
+      <div class="stat"><div class="num" id="followerStat">2</div><div class="lab">Followers</div></div>
     </div>
   </section>
 
@@ -298,6 +298,21 @@
   </footer>
 
 </div>
+<script>
+  (function(){
+    function set(id,v){var el=document.getElementById(id);if(el&&typeof v==='number')el.textContent=v;}
+    fetch('https://api.github.com/users/rconpilot').then(function(r){return r.json();}).then(function(u){
+      set('followerCount',u.followers);
+      set('followerStat',u.followers);
+      set('repoCount',u.public_repos);
+      var w=document.getElementById('followerWord');
+      if(w&&u.followers===1)w.textContent='follower';
+    }).catch(function(){});
+    fetch('https://api.github.com/users/rconpilot/repos?per_page=100').then(function(r){return r.json();}).then(function(rs){
+      if(Array.isArray(rs))set('starCount',rs.reduce(function(s,r){return s+(r.stargazers_count||0);},0));
+    }).catch(function(){});
+  })();
+</script>
 <script>
   (function(){
     var btn=document.getElementById('themeToggle');
